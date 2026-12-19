@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Claude Code Wrapped {{year}}</title>
+<style>/* styles */</style>
+</head>
+<body data-theme="blue">
+<header class="mast">
+  <div class="brand">{{brand}}Claude Code Wrapped</div>
+  <span class="edition">{{year}} edition</span>
+</header>
+<main aria-label="Your year with Claude Code"><!-- booklet --></main>
+<nav class="transport" aria-label="Slideshow controls">
+  <button id="play" type="button" aria-label="Play slideshow" aria-pressed="false">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path class="play-icon" d="m5 3 12 7-12 7z"/><path class="pause-icon" d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg><span>Play</span></button>
+  <button id="sound" class="icon-control" type="button" aria-label="Turn music on" title="Turn music on" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 4 0 5-5v16l-5-5H3z"/><path class="muted" d="m16 9 5 6m0-6-5 6"/><path class="audible" d="M15 8q5 4 0 8m3-11q8 7 0 14"/></svg></button>
+  <div id="progress" role="progressbar" aria-label="Slide progress" aria-valuemin="1"><i></i></div>
+  <span id="position" aria-hidden="true"></span>
+  <div class="arrows"><button id="prev" class="icon-control" aria-label="Previous slide" title="Previous slide"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg></button>
+  <button id="next" class="icon-control" aria-label="Next slide" title="Next slide"><svg viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></svg></button></div>
+</nav>
+<span class="sr" role="status" id="announcement"></span>
+<script>/* player */</script>
+</body>
+</html>
+

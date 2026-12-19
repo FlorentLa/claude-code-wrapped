@@ -1,0 +1,119 @@
+@media (max-width: 740px) {
+  :root { --edge: clamp(17px, 5vw, 28px) }
+  .mast { height: 56px }
+  .brand { gap: 7px; font-size: 16px }
+  .brand img { width: 22px; height: 22px }
+  .edition { font-size: 11px }
+  .transport { min-height: 65px; gap: 6px }
+  .transport button { min-height: 44px }
+  #play { min-width: 75px; padding: 0 12px; font-size: 14px; gap: 5px }
+  .icon-control { width: 44px }
+  #progress { margin: 0 4px; height: 2px }
+  #position { font-size: 11px }
+  .arrows { margin-left: 0; gap: 3px }
+  .frame { padding: 12px 0 }
+  h2 { font-size: clamp(36px, 10.5cqw, 62px); line-height: .99 }
+  .cover, .spread, .closing, .card-layout { grid-template-columns: 1fr }
+  .cover { gap: 1.4cqh }
+  .cover h1 span { font-size: clamp(28px, 8.4cqw, 48px) }
+  .cover h1 strong { font-size: clamp(79px, 28cqw, 144px) }
+  .cover h1 span:last-child { font-size: clamp(28px, 8.3cqw, 50px) }
+  .cover-date { margin-top: 2.7cqh; font-size: 12px }
+  .local { font-size: 14px; margin-top: 2px }
+  .sleeve { justify-self: center; width: min(100%, 56cqh); max-height: 40cqh; margin: 0 }
+  .spread { gap: clamp(20px, 5cqh, 45px) }
+  .intro .motif { display: none }
+  .caption { margin-top: 12px }
+  .date-stamp { margin-top: 18px }
+  .stats { gap: 19px 12px }
+  .stats > div { gap: 6px; padding-top: 9px }
+  .stats dt { font-size: clamp(14px, 4.3cqw, 18px) }
+  .stats dd { font-size: clamp(30px, 11cqw, 57px) }
+  .pair { gap: 3.5cqh }
+  .pair dd { font-size: clamp(48px, 16cqw, 73px) }
+  .choice { font-size: 25px; padding: .42em .9em }
+  .metric-wall, .records { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 4.5cqh; gap: 3.3cqh 13px }
+  #shipped .metric-wall > div:first-child dd { font-size: clamp(42px, 15cqw, 76px) }
+  .records dt { font-size: 14px }
+  .records dd { font-size: 33px }
+  th, td { padding: 1.9cqh 6px 1.9cqh 0 }
+  th { letter-spacing: -.025em }
+  thead th { font-size: 11px }
+  .bar-row { margin-bottom: 1.7cqh; padding: 1.2cqh 0 }
+  .token-total { font-size: 12.6cqw; margin-top: 4cqh }
+  .token-parts { grid-template-columns: 1fr 1fr; margin: 3.5cqh 0 }
+  .token-parts dd { font-size: 6.25cqw }
+  .token-parts dt { font-size: 14px }
+  .anchor { font-size: 18px }
+  #rhythm figure { margin: 2.6cqh 0 }
+  .months { display: grid; gap: .7cqh; margin-top: 1cqh }
+  .months li { display: grid; grid-template: 1fr / 35px 1fr 42px; align-items: center; height: auto; gap: 6px }
+  .month-track { display: contents }
+  .month-name, .month-count, .months i { position: static; grid-row: 1; margin: 0 }
+  .month-name, .month-count { font-size: 11px }
+  .month-name { grid-column: 1; text-align: left }
+  .months i { grid-column: 2; width: var(--height); height: 10px; align-self: center }
+  .month-count { grid-column: 3; text-align: right }
+  .strip { grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 12px }
+  .strip > div:first-child { grid-column: span 2 }
+  .strip dd { font-size: 17px; margin-top: 1px }
+  .comparison th:first-child { width: 40%; padding-right: 8px }
+  .comparison thead th { font-size: 12px }
+  .comparison td { font-size: 29px }
+  .heat table { border-spacing: 1px; margin: 2.5cqh -1px 0; width: calc(100% + 2px) }
+  .heat th:first-child { width: 26px }
+  .heat .tick { font-size: 9px }
+  .heat td { height: 3.7cqh; border-radius: 1px }
+  .peak-slot { font-size: 23px }
+  .day-panels { grid-template-columns: repeat(2, minmax(0,1fr)); margin-top: 3cqh; gap: 2cqh 14px }
+  .day-panels li { border-bottom: 0; font-size: 14px; padding: 1.2cqh 0 }
+  .sun { width: min(19cqw, 10cqh); margin-bottom: 6px }
+  .day-count { font-size: 35px; margin-top: 8px }
+  .day-action { font-size: 14px; padding: 0; margin-top: 8px; border: 0; color: var(--accent) }
+  .billboard { font-size: min(28cqw, 18cqh) }
+  .agent-facts { display: grid; grid-template-columns: 1fr 1fr; margin-top: 2.6cqh }
+  .word-cloud { gap: 1.7cqh 3.4cqw; margin-top: 3cqh }
+  .word-cloud li { font-size: calc(3.4cqw + var(--weight)*4.6cqw) }
+  .word-cloud small { font-size: 10px }
+  .tiles { grid-template-columns: repeat(2, 1fr); margin-top: 2.7cqh; gap: 1.1cqh 12px }
+  .tiles li { padding-top: .75cqh; gap: 6px }
+  .tiles li svg { width: 18px; height: 18px }
+  .tiles small, .tile-word { font-size: 11px; line-height: 1.12 }
+  .tiles small { display: block }
+  .tiles strong { font-size: 15px }
+  .reveal { grid-template-columns: 1fr; gap: 1.65cqh }
+  .record { grid-row: 1; grid-column: 1; justify-self: center }
+  .pressing { width: min(39cqw, 19cqh) }
+  .reveal-lead { grid-row: 2; grid-column: 1; text-align: center }
+  .reveal h2 small { font-size: 18px; margin-bottom: 4px }
+  .reveal h2 strong { font-size: 11.25cqw }
+  .reveal-lead p { font-size: 16px; margin: 1.3cqh auto 0 }
+  .liner { grid-template-columns: 1fr; gap: 1.4cqh }
+  .liner h3 { padding: 1cqh 0 .35cqh }
+  .mix ul { gap: 0 10px }
+  .mix li { font-size: 13px; gap: 3px }
+  .mix small { font-size: 10px }
+  .mix-mark svg { width: 13px; height: 13px }
+  .habits li { font-size: 13px; padding-top: .65cqh; padding-bottom: .65cqh }
+  .quote { grid-template-columns: 1fr; gap: 2.3cqh }
+  .quote blockquote { font-size: clamp(36px, 11.6cqw, 64px) }
+  .quote .motif { width: min(31cqw, 17cqh); justify-self: end }
+  .letter { font-size: clamp(16px, 4.7cqw, 23px); padding: 5cqw }
+  .notes p { font-size: 17px }
+  #method .notes { columns: 1; font-size: 12px }
+  #method .notes p { font-size: 12px; padding: .7cqh 0 }
+  .card-layout { gap: 4cqh }
+  .card-layout > div:first-child { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px }
+  .download { padding: 10px 14px; margin: 0; font-size: 14px }
+  .closing { gap: 2cqh }
+  .closing h2 { font-size: 16cqw }
+  .farewell { font-size: 9.2cqw }
+  .closing .motif { width: min(55cqw, 28cqh); justify-self: end }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 4/3) {
+  .mast { height: 40px }
+  .transport { min-height: 46px }
+  .transport button { min-height: 33px }
+  .frame { padding: 5px 0 }
+}
+

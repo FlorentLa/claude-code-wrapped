@@ -1,0 +1,40 @@
+.reveal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .51fr); align-items: center; gap: 3.5cqh 4cqw }
+.record { grid-column: 2; grid-row: 1; display: grid; place-items: center; position: relative; isolation: isolate }
+.pressing { width: min(32cqw, 47cqh); height: auto; display: block }
+.reveal-lead { grid-column: 1; grid-row: 1 }
+.reveal h2 { text-wrap: initial }
+.reveal h2 small { display: block; font-size: clamp(23px, 2.3cqw, 43px); font-weight: 450; letter-spacing: -.045em; margin-bottom: 10px }
+.reveal h2 strong { display: block; font-size: clamp(46px, 8.5cqw, 165px); font-weight: 650; line-height: .97; letter-spacing: -.05em; color: var(--accent) }
+.reveal-lead p { max-width: 30em; margin-top: 2.5cqh; font-size: clamp(17px, 2cqw, 32px); line-height: 1.25; letter-spacing: -.025em }
+.liner { grid-column: 1 / -1; display: grid; grid-template-columns: 1.8fr 1fr; gap: 4cqw }
+.liner h3 { border-top: 1px solid var(--rule); padding: 1.2cqh 0 }
+.mix ul { display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-flow: column; grid-template-rows: repeat(4, auto); gap: 0 2.2cqw }
+.mix li, .habits li { border-bottom: 1px solid var(--soft); padding: .75cqh 0; font-size: clamp(13px, 1.35cqw, 23px); line-height: 1.24 }
+.mix li { display: flex; align-items: center; gap: .5cqw }
+.mix-mark { display: flex; flex: none; color: var(--accent) }
+.mix b { margin-left: auto; font-weight: 550; font-variant-numeric: tabular-nums }
+.mix small { display: block; margin-top: 2px; font: 400 clamp(11px, .85cqw, 16px)/1.1 var(--mono); color: var(--tint) }
+.habits li { padding-left: 15px; position: relative }
+.habits li::before { position: absolute; content: ""; left: 1px; top: calc(.75cqh + .49em); width: 5px; height: 5px; background: var(--accent); transform: rotate(45deg) }
+@media (prefers-reduced-motion: no-preference) {
+  #title.entered .pressing { animation: press-in 1.45s cubic-bezier(.16,.74,.2,1) both }
+  #title.entered .reveal-lead strong { animation: title-in 1.05s cubic-bezier(.18,.76,.16,1) both }
+  #title.entered .liner { animation: liner-in .55s ease-out .42s both }
+}
+@keyframes press-in { from { transform: translateX(40%) rotate(120deg); opacity: .1 } }
+@keyframes title-in { from { clip-path: inset(0 100% 0 0); transform: translateX(-.1em) } to { clip-path: inset(0) } }
+@keyframes liner-in { from { opacity: 0; transform: translateY(8px) } }
+.quote { display: grid; grid-template-columns: minmax(0, 1fr) .22fr; align-items: end; gap: 3cqh 1cqw }
+.quote h2 { grid-column: 1 / -1; font-size: clamp(25px, 3cqw, 52px); letter-spacing: -.05em }
+.quote blockquote { font-size: clamp(49px, 6.9cqw, 128px); text-wrap: balance }
+.quote .motif { width: 100%; color: var(--accent) }
+.card-layout { display: grid; grid-template-columns: .37fr 1fr; align-items: center; gap: 3cqw }
+#share-art { min-width: 0 }
+#share-art svg { display: block; width: 100%; height: auto; max-height: 79cqh; box-shadow: 0 12px 34px #191a3022 }
+.download { margin-top: 3cqh; border-color: var(--fg); background: var(--fg); color: var(--bg); font-size: clamp(15px, 1.2cqw, 22px); padding: 13px 22px; font-weight: 600 }
+.download:hover:enabled { background: var(--accent); color: var(--paper) }
+.closing { grid-template-columns: 1.2fr .8fr }
+.closing h2 { color: var(--accent); font-size: clamp(65px, 8.25cqw, 160px); text-wrap: balance }
+.farewell { font-size: clamp(31px, 4.1cqw, 78px); margin-top: 2vh }
+.closing .motif { width: 100%; max-height: 66cqh; color: var(--accent) }
+

@@ -1,0 +1,59 @@
+.cover, .spread, .closing { display: grid; align-items: center; gap: 4cqw }
+.cover { grid-template-columns: .91fr 1.09fr; gap: 1cqw }
+.cover h1 span { display: block; font-size: clamp(40px, 4.8cqw, 88px); font-weight: 500; letter-spacing: -.04em }
+.cover h1 strong { display: block; font-size: clamp(95px, 15.25cqw, 270px); color: var(--accent); font-weight: 650; letter-spacing: -.057em; line-height: .98; margin-left: -.025em }
+.cover h1 span:last-child { font-size: clamp(33px, 4.4cqw, 85px); letter-spacing: -.045em }
+.cover-date { margin-top: clamp(22px, 5.3cqh, 52px) }
+.local { font-size: clamp(14px, 1.25cqw, 20px); color: var(--tint); margin-top: 5px }
+.sleeve { width: 103%; max-height: 85cqh; margin-left: -2%; overflow: visible }
+.spread { grid-template-columns: minmax(min-content, .76fr) minmax(0, 1.24fr); gap: 6cqw }
+.intro .motif { width: clamp(96px, 13cqw, 224px); margin: 4cqh 0 0 -.8cqw; display: block; color: var(--accent) }
+.date-stamp { display: inline-block; margin-top: 32px; border: 1px solid var(--fg); border-radius: 4px; padding: 9px 15px; font: 500 clamp(16px, 1.5cqw, 27px)/1.3 var(--mono) }
+.stats { display: grid; gap: 26px }
+.stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 10px; min-width: 0; border-top: 1px solid var(--rule); padding-top: 14px }
+.stats dt { font-size: clamp(16px, 1.65cqw, 28px); line-height: 1.19; max-width: 19em }
+.stats dd { font-size: clamp(39px, 5.7cqw, 104px); color: var(--accent); white-space: nowrap }
+.pair { display: grid; gap: 5cqh }
+.pair dd { font-size: clamp(62px, 7.8cqw, 148px) }
+.guess-choices { display: flex; flex-direction: column; gap: 13px }
+.choice { border: 1.5px solid currentColor; border-radius: 999px; font-size: clamp(24px, 3.15cqw, 53px); font-weight: 530; letter-spacing: -.045em; padding: .36em 1em; align-self: stretch; text-align: left }
+.choice:hover:enabled, .choice[aria-pressed="true"] { color: var(--paper); background: var(--ink) }
+.answer { min-height: 2.7em; padding-top: 16px; font-weight: 550; font-size: clamp(17px, 1.7cqw, 27px) }
+.metric-wall, .records { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5.2cqh 2.6cqw; margin-top: 7cqh }
+#shipped .metric-wall > div:first-child { grid-column: span 2 }
+#shipped .metric-wall > div:first-child dd { color: var(--fg) }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: clamp(16px, 1.9cqw, 33px); line-height: 1.2 }
+thead th, .table-head, .strip dt, figcaption, .mix h3, .habits h3 { font: 500 clamp(12px, 1.04cqw, 17px)/1.5 var(--mono); color: var(--tint) }
+th, td { padding: clamp(9px, 2.65cqh, 26px) 10px clamp(9px, 2.65cqh, 26px) 0; border-bottom: 1px solid var(--rule) }
+th { font-weight: 550 }
+thead th { padding-top: 0; padding-bottom: 8px }
+td:last-child, th:last-child { text-align: right; padding-right: 0 }
+td { font-variant-numeric: tabular-nums; font-weight: 450 }
+table.mono tbody th, #tools tbody td:nth-child(2) { font: 500 clamp(15px, 1.65cqw, 30px)/1.3 var(--mono); letter-spacing: -.04em }
+.table-head, .bar-row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px }
+.table-head { border-bottom: 1px solid var(--rule); padding-bottom: 8px }
+.bars { margin-top: 5px }
+.bar-row { position: relative; margin-bottom: 2cqh; padding: 1.2cqh 0; font-size: clamp(21px, 2.55cqw, 45px); font-weight: 540; letter-spacing: -.045em }
+.bar-row dd { font-variant-numeric: tabular-nums; color: var(--accent); white-space: nowrap; flex: none }
+.bar-row dt { min-width: 0 }
+.bar-row i { position: absolute; inset: auto 0 0; height: 3px; background: var(--soft) }
+.bar-row i::after { content: ""; background: var(--accent); width: var(--amount); height: 100%; display: block }
+.token-total { font-size: clamp(55px, 10.9cqw, 215px); margin: 4.5cqh 0 0; color: var(--accent); white-space: nowrap }
+#tokens .caption { margin: 0 }
+.token-parts { grid-template-columns: repeat(4, minmax(0,1fr)); margin: 5cqh 0 3cqh; gap: 1.5cqw }
+.token-parts dd { font-size: clamp(16px, 2.75cqw, 48px); color: var(--fg) }
+.token-parts dt { font-size: clamp(15px, 1.35cqw, 24px); color: var(--tint) }
+.anchor, .notes, .letter { font-size: clamp(19px, 1.95cqw, 33px); line-height: 1.4; letter-spacing: -.027em }
+.anchor { max-width: 35em; font-size: clamp(19px, 1.9cqw, 29px) }
+.records { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+.records dd { font-size: clamp(39px, 4.65cqw, 82px) }
+.agent-facts { margin-top: 5.4cqh; gap: 17px }
+.agent-facts dd { font-size: clamp(38px, 4.2cqw, 72px) }
+.agent-facts dt { font-size: clamp(15px, 1.35cqw, 24px) }
+.notes p { padding: 2cqh 0; border-top: 1px solid var(--rule) }
+#method .notes { columns: 3; column-gap: 3cqw; margin-top: 4cqh; font-size: clamp(12px, 1.12cqw, 19px); line-height: 1.38; letter-spacing: -.012em }
+#method .notes p { break-inside: avoid; padding: 1.2cqh 0 }
+.letter { border: 1px solid var(--rule); border-top: 6px solid var(--fg); padding: 3cqw; background: color-mix(in srgb, var(--paper) 54%, transparent) }
+.letter p + p, .letter footer { margin-top: .7em }
+.letter .signature { margin-top: 5px; font-style: italic; font-weight: 650; font-size: 1.25em }
+

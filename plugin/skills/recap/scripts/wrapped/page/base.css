@@ -1,0 +1,61 @@
+* { box-sizing: border-box }
+:root {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --ink: #191a30; --blue: #3735bc; --lime: #e1fa76; --lilac: #c7c8ff; --paper: #f2f3fb;
+  --edge: clamp(20px, 4.5vw, 96px);
+  -webkit-text-size-adjust: 100%;
+}
+[data-theme="blue"] { --bg: var(--blue); --fg: #f6f7ff; --accent: var(--lime); --tint: var(--lilac) }
+[data-theme="lilac"] { --bg: var(--lilac); --fg: var(--ink); --accent: #3433a8; --tint: #474775 }
+[data-theme="paper"] { --bg: var(--paper); --fg: var(--ink); --accent: #3834bc; --tint: #50516b }
+[data-theme="lime"] { --bg: var(--lime); --fg: var(--ink); --accent: #3b397b; --tint: #4b502e }
+[data-theme="ink"] { --bg: var(--ink); --fg: var(--paper); --accent: var(--lime); --tint: var(--lilac) }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none }
+main { touch-action: pinch-zoom }
+body {
+  background: var(--bg); color: var(--fg); height: 100dvh;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: 0 var(--edge);
+  --rule: color-mix(in srgb, var(--fg) 29%, transparent);
+  --soft: color-mix(in srgb, var(--fg) 13%, transparent);
+}
+button { font: inherit; color: inherit; background: transparent; border: 1px solid var(--rule); cursor: pointer }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+button:disabled { opacity: .38; cursor: default }
+button:hover:enabled { background-color: var(--soft) }
+button svg { pointer-events: none }
+h1, h2, h3, p, dl, dd, ul, ol, blockquote, figure { margin: 0 }
+ul, ol { padding: 0; list-style: none }
+.mast, .transport { width: 100%; display: flex; align-items: center; gap: 14px; z-index: 2 }
+.mast { height: clamp(62px, 9vh, 96px); border-bottom: 1px solid var(--rule); justify-content: space-between }
+.brand { display: flex; align-items: center; gap: 11px; font-size: clamp(16px, 1.35vw, 23px); font-weight: 650; letter-spacing: -.025em }
+.brand img { height: 28px; width: 28px; border-radius: 6px }
+.edition, #position, .cover-date { font: 500 clamp(12px, .98vw, 16px)/1.5 var(--mono) }
+main, section, .frame { min-width: 0; min-height: 0; height: 100%; width: 100% }
+section { position: relative; container-type: size; overflow: hidden }
+[hidden] { display: none !important }
+.frame { display: flex; align-items: center; justify-content: center; padding: clamp(14px, 4.4cqh, 52px) 1px }
+.composition { width: 100%; max-width: 1660px; overflow-wrap: anywhere }
+h1, h2, .billboard, .token-total, .stats dd, blockquote, .farewell {
+  font-weight: 650; letter-spacing: -.045em; line-height: 1;
+}
+h2 { font-size: clamp(43px, 6.1cqw, 112px); text-wrap: balance; overflow-wrap: normal }
+h3 { font-size: clamp(16px, 1.45cqw, 23px); font-weight: 600; letter-spacing: -.027em }
+.caption, figcaption, .bill-label, .action { font-size: clamp(16px, 1.65cqw, 27px); line-height: 1.35 }
+.caption { color: var(--tint); max-width: 27em; margin-top: 20px }
+.transport { min-height: clamp(70px, 10vh, 104px); border-top: 1px solid var(--rule) }
+.transport button, .download { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 99px }
+.transport button { min-height: 42px }
+#play { padding: 0 19px; font-size: 15px; font-weight: 600; min-width: 99px; border-color: currentColor }
+#play svg { width: 15px; height: 15px; fill: currentColor }
+.icon-control { width: 44px }
+.icon-control svg, .download svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round }
+#sound { border-color: transparent }
+.audible, .pause-icon, [aria-pressed="true"] .muted, [aria-pressed="true"] .play-icon { display: none }
+[aria-pressed="true"] .audible, [aria-pressed="true"] .pause-icon { display: inline }
+#progress { margin: 0 12px; flex: 1; height: 3px; background: var(--soft); position: relative }
+#progress i { display: block; width: var(--position, 0%); height: 100%; background: var(--accent) }
+#position { white-space: nowrap; font-variant-numeric: tabular-nums }
+.arrows { display: flex; gap: 6px; margin-left: 7px }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; border: 0 }
+

@@ -1,0 +1,14 @@
+{
+  "name": "claude-code-wrapped",
+  "description": "Claude Code Wrapped: your year with Claude Code as slides and a card, computed on your machine.",
+  "owner": {
+    "name": "FlorentLa"
+  },
+  "plugins": [
+    {
+      "name": "wrapped",
+      "source": "./plugin",
+      "description": "Your year with Claude Code as a page of slides and a card you can post: how much you and your agents did, when you work, the words you keep typing, and which of five roles you played, such as The Conductor. Ask for your year with Claude Code in any session."
+    }
+  ]
+}

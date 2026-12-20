@@ -16,7 +16,7 @@ def calendar_tiles(rows):
     return '<ul class="tiles">' + "".join(items) + "</ul>"
 
 
-def title_spread(s, art):
+def title_spread(s):
     title = s["title"]
     lead = (f'<div class="reveal-lead"><h2 id="heading-title"><small>This year you played</small> '
             f'<strong>{h(title["name"])}</strong></h2><p>{h(title["line"])}</p></div>')
@@ -32,7 +32,7 @@ def title_spread(s, art):
     if s.get("habits"):
         items = "".join(f'<li>{h(habit)}</li>' for habit in s["habits"])
         habits = f'<div class="habits"><h3>Your habits</h3><ul>{items}</ul></div>'
-    disc = f'<svg class="pressing" aria-hidden="true" viewBox="0 0 220 220">{pressing_art(title["key"], art.get("mascot"))}</svg>'
+    disc = f'<svg class="pressing" aria-hidden="true" viewBox="0 0 220 220">{pressing_art(title["key"])}</svg>'
     return (f'<div class="reveal"><div class="record">{disc}</div>'
             f'{lead}<div class="liner">{mix}{habits}</div></div>')
 
@@ -64,7 +64,7 @@ def note(s, name):
             f'<p class="signature">Claude</p><p>Until {int(s["year"])+1}.</p></footer></div>')
 
 
-def identity(deck, s, name, art):
+def identity(deck, s, name):
     m = s.get("counts") or {}
     if s.get("agent_kinds"):
         values = [(m[k], label) for k, label in (("agents_launched", "Agents launched"),
@@ -85,7 +85,7 @@ def identity(deck, s, name, art):
     if s.get("titles_by_month"):
         deck.add("months", "ivory", heading("months", "A title for each month") + calendar_tiles(s["titles_by_month"]))
     if s.get("title"):
-        deck.add("title", "ink", title_spread(s, art))
+        deck.add("title", "ink", title_spread(s))
     if s.get("one_line"):
         deck.add("line", "orange", '<div class="quote">' + heading("line", "The short version")
                  + f'<blockquote>{h(s["one_line"])}</blockquote>{motif(2)}</div>')
@@ -94,7 +94,7 @@ def identity(deck, s, name, art):
         deck.add("note", "blush", spread(intro("note", "A note from Claude", index=1), letter))
     card = ""
     if s.get("title") and s.get("one_line") and all(k in m for k, _ in FACTS):
-        card = share_card(s, name, art)
+        card = share_card(s, name)
         control = ('<div class="takeaway"><button class="download" id="download"><svg viewBox="0 0 24 24" '
                    'aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>Save the card</button>'
                    '<button class="download" id="video"><svg viewBox="0 0 24 24" aria-hidden="true">'

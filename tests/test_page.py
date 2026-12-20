@@ -161,16 +161,12 @@ class TestPage(unittest.TestCase):
         s["learned"] = {marker: 3}
         s["standout_day"]["action"] = s["one_line"] = s["opening_line"] = marker
         s["title"].update(name=marker, line=marker)
-        art = {"logo": 'data:image/png;base64,AA"><script>y</script>', "mascot": 'data:x" onload="z'}
-        html, card = render(s, marker, art)
+        html, card = render(s, marker)
         sections = Sections(html)
         self.assertEqual(sum(tag == "script" for tag, _ in sections.tags), 1)
         self.assertFalse(any(attr.startswith("on") for _tag, attrs in sections.tags for attr in attrs))
-        # Only the header logo and the two pictures of the card may load anything, and only from the data given.
-        loaded = [attrs.get("src") or attrs.get("href") for tag, attrs in sections.tags if tag in ("img", "image")]
-        self.assertEqual(sorted(set(loaded)), sorted(art.values()))
+        self.assertEqual([tag for tag, _ in sections.tags if tag in ("img", "image")], [])  # nothing is loaded
         self.assertNotIn("<script>x", html)
-        self.assertNotIn("<script>y", html)
         root = ET.fromstring(card)
         self.assertNotIn("script", {node.tag.rsplit("}", 1)[-1] for node in root.iter()})
         self.assertFalse(any(attr.startswith("on") for node in root.iter() for attr in node.attrib))
@@ -225,7 +221,7 @@ class TestPage(unittest.TestCase):
         del untitled["title"]
         self.assertEqual(offered(untitled), [])
 
-    def test_without_claude_codes_pictures_each_title_has_its_own_mark_on_the_record(self):
+    def test_each_title_has_its_own_mark_on_the_record_of_the_slide_and_of_the_card(self):
         s = sample()
         shapes = set()
         for key, name, _ in s["title_mix"]:
@@ -234,27 +230,19 @@ class TestPage(unittest.TestCase):
             record = re.search(r'<svg class="pressing".*?</svg>', html, re.S).group(0)
             paths = re.findall(r'<path d="[^"]+"', record)
             self.assertTrue(paths, key)
+            self.assertTrue(all(path in card for path in paths), key)
             shapes.add(str(paths))
-            self.assertNotIn("<image", card)
-            self.assertNotIn("<img", html)
         self.assertEqual(len(shapes), len(s["title_mix"]))
 
-    def test_claude_codes_own_logo_and_mascot_replace_every_invented_emblem(self):
-        art = {"logo": "data:image/png;base64,TE9HTw==", "mascot": "data:image/svg+xml;base64,TUFTQ09U"}
-        html, card = render(sample(), "Alex", art)
-        root = ET.fromstring(card)
-        pictures = [node.get("href") for node in root.iter() if node.tag.endswith("image")]
-        self.assertEqual(pictures, [art["logo"], art["mascot"]])
-        self.assertEqual(root.findall(".//{*}g[@transform]/{*}g/{*}path"), [])  # no title mark on the card
-        sections = Sections(html)
-        header = [attrs for tag, attrs in sections.tags if tag == "img"]
-        self.assertEqual([attrs["src"] for attrs in header], [art["logo"]])
-        record = re.search(r'<svg class="pressing".*?</svg>', html, re.S).group(0)
-        self.assertIn(art["mascot"], record)
-        self.assertNotIn("<path", record)
-        for tag, attrs in sections.tags:
-            for attr in ("src", "href"):
-                self.assertTrue(attrs.get(attr, "data:").startswith("data:"), (tag, attr))
+    def test_no_picture_of_anthropics_is_read_or_drawn(self):
+        html, card = render(sample(), "Alex")
+        for drawn in (html, card):
+            self.assertNotIn("<image", drawn)
+            self.assertNotIn("<img", drawn)
+        files = [path for path in (ROOT / "plugin").rglob("*") if path.suffix in (".py", ".js", ".html", ".css")]
+        source = "".join(path.read_text(encoding="utf-8") for path in files)
+        for name in ("claude-logo", "clawd", "anthropic.claude-code", "extensions"):
+            self.assertNotIn(name, source)
 
     def test_page_has_no_external_resources_or_network_calls(self):
         html, _ = render(sample())

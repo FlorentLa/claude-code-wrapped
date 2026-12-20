@@ -100,11 +100,10 @@ laptop.
   and the video have none of this, and `--counts-only` removes it from the page.
 - The video is made inside the page, by the browser's own encoder. The page cannot open a network
   connection, so the video goes nowhere but your downloads.
-- The logo and the mascot are Anthropic's. They are read from the Claude Code extension of your
-  editor when it is installed and are not part of this repository; without it the card and the
-  page carry no picture.
-- The colours are Claude Code's: its orange, the deeper orange of its buttons, its ivory and the
-  dark of its mascot's eye.
+- The page, the card and the video carry no logo and no picture of Anthropic's: the record on the
+  title slide and on the card shows the mark of your title.
+- The colours are Claude Code's: its orange, the deeper orange of its buttons, its ivory and its
+  warm near-black.
 
 ## Known limits
 
@@ -126,7 +125,7 @@ laptop.
 |---|---|
 | `plugin/` | The Claude Code plugin: one skill, `recap` |
 | `plugin/skills/recap/scripts/claude_wrapped.py` | The command |
-| `plugin/skills/recap/scripts/wrapped/` | Counting: `reader`, `scan`, `collect`, `history`, `shapes`, `words`, `memory`, `summarise`, `story`, and the tables in `tables` and `classify`; `brand` finds Claude Code's own pictures |
+| `plugin/skills/recap/scripts/wrapped/` | Counting: `reader`, `scan`, `collect`, `history`, `shapes`, `words`, `memory`, `summarise`, `story`, and the tables in `tables` and `classify` |
 | `plugin/skills/recap/scripts/wrapped/page/` | The slides and the card, drawn from the summary |
 | `tests/` | `python3 -m unittest discover -s tests`; CI runs them on Python 3.8 and 3.12 |
 | `scripts/` | `print_summary.py` prints the numbers; `preview_page.py` draws the page from a summary file; `check_page_in_chrome.py` drives a page in Chrome (keys, wheel, swipe, Play, the card as a PNG, the video as an MP4) and `save_video.py` saves the video from Chrome, Firefox or WebKit, both with `uv run --with playwright` |

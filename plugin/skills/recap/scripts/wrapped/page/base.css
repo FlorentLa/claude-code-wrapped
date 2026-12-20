@@ -2,7 +2,7 @@
 :root {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
-  /* Claude Code's own colours: its orange, the deeper orange of its buttons, its ivory, the dark of its mascot's eye. */
+  /* Claude Code's own colours: its orange, the deeper orange of its buttons, its ivory, its warm near-black. */
   --orange: #d97757; --clay: #c6613f; --ivory: #faf9f5; --ink: #20110a;
   --edge: clamp(20px, 4.5vw, 96px);
   -webkit-text-size-adjust: 100%;
@@ -30,8 +30,7 @@ h1, h2, h3, p, dl, dd, ul, ol, blockquote, figure { margin: 0 }
 ul, ol { padding: 0; list-style: none }
 .mast, .transport { width: 100%; display: flex; align-items: center; gap: 14px; z-index: 2 }
 .mast { height: clamp(62px, 9vh, 96px); border-bottom: 1px solid var(--rule); justify-content: space-between }
-.brand { display: flex; align-items: center; gap: 11px; font-size: clamp(16px, 1.35vw, 23px); font-weight: 650; letter-spacing: -.025em }
-.brand img { height: 28px; width: 28px; border-radius: 6px }
+.brand { font-size: clamp(16px, 1.35vw, 23px); font-weight: 650; letter-spacing: -.025em }
 .edition, #position, .cover-date { font: 500 clamp(12px, .98vw, 16px)/1.5 var(--mono) }
 main, section, .frame { min-width: 0; min-height: 0; height: 100%; width: 100% }
 section { position: relative; container-type: size; overflow: hidden }

@@ -1,8 +1,7 @@
 @media (max-width: 740px) {
   :root { --edge: clamp(17px, 5vw, 28px) }
   .mast { height: 56px }
-  .brand { gap: 7px; font-size: 16px }
-  .brand img { width: 22px; height: 22px }
+  .brand { font-size: 16px }
   .edition { font-size: 11px }
   .transport { min-height: 65px; gap: 6px }
   .transport button { min-height: 44px }

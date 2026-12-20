@@ -105,7 +105,6 @@ def main():
         data = saved.read_bytes()
         check("the card is saved as a PNG of 1200 by 630", (data[:8] == b"\x89PNG\r\n\x1a\n", struct.unpack(">II", data[16:24])),
               (True, (1200, 630)))
-        pictures = page.evaluate("document.querySelectorAll('#share-art image').length")
         colours = page.evaluate("""async () => {
             const img = new Image(); img.src = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(
                 document.querySelector('#share-art svg'))], {type: 'image/svg+xml'}));
@@ -115,7 +114,7 @@ def main():
             const seen = new Set(); const d = g.getImageData(0, 0, 1200, 630).data;
             for (let i = 0; i < d.length; i += 4 * 97) seen.add(d[i] >> 5 << 6 | d[i + 1] >> 5 << 3 | d[i + 2] >> 5);
             return seen.size; }""")
-        print("     card pictures: %d, distinct colours sampled: %d, PNG: %s (%d bytes)" % (pictures, colours, saved, len(data)))
+        print("     card: distinct colours sampled: %d, PNG: %s (%d bytes)" % (colours, saved, len(data)))
         check("the card is not a blank rectangle", colours > 3, True)
 
         page.clock.resume()

@@ -43,8 +43,8 @@ def paragraph(x, top, content, width, height, size):
                    for i, line in enumerate(lines))
 
 
-def share_card(summary, name, art):
-    """The card holds counts and the title only; its pictures are Claude Code's own, when found."""
+def share_card(summary, name):
+    """The card holds counts and the title only, with the title's own mark on its record."""
     title = summary["title"]
     counts = summary["counts"]
     orange = "#d97757"
@@ -55,8 +55,7 @@ def share_card(summary, name, art):
         'viewBox="0 0 1200 630" role="img" aria-label="Claude Code Wrapped share card">',
         '<rect width="1200" height="630" fill="#20110a"/>',
         '<g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">',
-        (f'<image href="{h(art["logo"])}" x="55" y="30" width="46" height="46"/>' if art.get("logo") else ""),
-        lettering(117 if art.get("logo") else 55, 64, f'Claude Code Wrapped {summary["year"]}', 29, 650),
+        lettering(55, 64, f'Claude Code Wrapped {summary["year"]}', 29, 650),
         f'<text x="1145" y="62" text-anchor="end" font-size="17" fill="{soft}">'
         'Unofficial, not affiliated with Anthropic</text>',
         '<path d="M55 91h1090M55 390h1090M55 515h1090" stroke="#615750"/>',
@@ -64,8 +63,7 @@ def share_card(summary, name, art):
         lettering(51, 249, title["name"], 79, 700, orange, 810),
     ]
     drawn.append(paragraph(55, 275, title["line"], 802, 101, 27))
-    if art.get("mascot"):
-        drawn.append(f'<g transform="translate(873 103) scale(1.24)">{pressing_art(title["key"], art["mascot"])}</g>')
+    drawn.append(f'<g transform="translate(873 103) scale(1.24)">{pressing_art(title["key"])}</g>')
     for i, (field, label) in enumerate(FACTS):
         x = 55 + i*278
         value = whole(counts[field]) if field in HOURS else counts[field]

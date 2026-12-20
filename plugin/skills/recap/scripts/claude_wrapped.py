@@ -43,9 +43,8 @@ def main():
         sys.exit("Nothing to show for %d: %s holds no prompt and no transcript from that year" % (args.year, home))
     summary = summarise(args.year, entries, driven, agent, read, learned(home, args.year), args.counts_only)
 
-    from wrapped.brand import find_art
     from wrapped.page import render
-    page, card = render(summary, args.name, find_art())
+    page, card = render(summary, args.name)
     out = os.path.expanduser(args.out_dir)
     os.makedirs(out, exist_ok=True)
     written = [("Page", ".html", page), ("Card", "-card.svg", card), ("Numbers", ".json", json.dumps(summary, indent=1))]

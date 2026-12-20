@@ -1,6 +1,5 @@
 """Geometric artwork for the record sleeve and its pressings, one for each title."""
 
-from .formatting import h
 
 
 def ribbons(paths):
@@ -38,16 +37,11 @@ def seal(key, size=100):
             f'aria-hidden="true" fill="currentColor">{mark(key)}</svg>')
 
 
-def pressing_art(key, mascot=None):
-    """A record whose label carries Claude Code's mascot, or the title's own mark without one."""
+def pressing_art(key):
+    """A record whose label carries the title's own mark."""
     rings = "".join(f'<circle cx="110" cy="110" r="{r}"/>' for r in range(83, 108, 3))
-    if mascot:
-        # The mascot is 47 by 38: drawn whole and undistorted, with clear space around it.
-        label = (f'<circle cx="110" cy="110" r="77" fill="#faf9f5"/>'
-                 f'<image href="{h(mascot)}" x="58" y="68" width="104" height="84"/>')
-    else:
-        label = (f'<circle cx="110" cy="110" r="77" fill="#d97757"/>'
-                 f'<g fill="#20110a" transform="translate(43 43) scale(1.34)">{mark(key)}</g>')
+    label = (f'<circle cx="110" cy="110" r="77" fill="#d97757"/>'
+             f'<g fill="#20110a" transform="translate(43 43) scale(1.34)">{mark(key)}</g>')
     return (f'<circle cx="110" cy="110" r="109" fill="#2f211a" stroke="#eeccbe" stroke-width=".6"/>'
             f'<g stroke="#eeccbe" fill="none" opacity=".64" stroke-width=".65">{rings}</g>{label}')
 

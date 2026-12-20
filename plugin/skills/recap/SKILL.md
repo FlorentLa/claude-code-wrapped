@@ -38,6 +38,7 @@ It prints four lines: `Page:`, `Card:`, `Numbers:` and `Title:`.
 
 | Question | Fact |
 |---|---|
+| Is this from Anthropic? | No. It is an unofficial tool, not affiliated with Anthropic; the closing slide and the card say so. |
 | Does anything leave my machine? | No. The command opens no network connection and the page loads nothing. |
 | What does it read? | The history of the prompt box and the session transcripts in Claude Code's folder. |
 | Can I forward it? | The card holds the title and four counts, and the video holds counts and the title. The page also shows words they type often and the names of their skills, tools, agents and project folders; `--counts-only` draws it without those. |

@@ -210,6 +210,12 @@ class TestPage(unittest.TestCase):
         for key in VIDEO:
             self.assertNotIn(probe, sections.text(key))
 
+    def test_what_gets_posted_says_it_is_unofficial(self):
+        html, card = render(sample(), "Alex")
+        self.assertIn("closing", VIDEO)  # the last slide of the video carries the sentence
+        self.assertIn("Not affiliated with Anthropic", Sections(html).text("closing"))
+        self.assertIn("not affiliated with Anthropic", "".join(ET.fromstring(card).itertext()))
+
     def test_the_card_slide_offers_the_card_and_the_video(self):
         def offered(summary):
             tags = Sections(render(summary)[0]).tags

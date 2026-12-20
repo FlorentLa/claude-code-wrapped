@@ -8,7 +8,7 @@
     {
       "name": "wrapped",
       "source": "./plugin",
-      "description": "Your year with Claude Code as a page of slides and a card you can post: how much you and your agents did, when you work, the words you keep typing, and which of seven roles you played, such as The Orchestrator. Ask for your year with Claude Code in any session."
+      "description": "Your year with Claude Code as a page of slides and a card you can post: how much you and your agents did, when you work, the words you keep typing, and which of seven roles you played, such as The Orchestrator. Ask for your year with Claude Code in any session. Unofficial: not affiliated with Anthropic."
     }
   ]
 }

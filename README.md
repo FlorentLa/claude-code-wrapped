@@ -7,6 +7,9 @@ card you can post.
 Everything is computed on your machine from files Claude Code already stores there. No network
 connection is opened.
 
+This is an unofficial tool. It is not made by Anthropic and is not affiliated with, sponsored or
+endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.
+
 ## Install
 
 ```bash

@@ -107,5 +107,6 @@ def identity(deck, s, name, art):
         paragraphs = "".join(f'<p>{h(text)}</p>' for text in s["method_notes"])
         deck.add("method", "ivory", heading("method", "Method") + f'<div class="notes">{paragraphs}</div>')
     deck.add("closing", "ink", f'<div class="closing"><div><h2 id="heading-closing">That was {int(s["year"])}.</h2>'
-             f'<p class="farewell">Same time next year.</p></div>{motif(0)}</div>')
+             f'<p class="farewell">Same time next year.</p>'
+             f'<p class="unofficial">An unofficial recap. Not affiliated with Anthropic.</p></div>{motif(0)}</div>')
     return card

@@ -38,5 +38,6 @@
 .closing { grid-template-columns: 1.2fr .8fr }
 .closing h2 { color: var(--accent); font-size: clamp(65px, 8.25cqw, 160px); text-wrap: balance }
 .farewell { font-size: clamp(31px, 4.1cqw, 78px); margin-top: 2vh }
+.unofficial { margin-top: 4cqh; font: 500 clamp(12px, .98cqw, 16px)/1.5 var(--mono); color: var(--tint) }
 .closing .motif { width: 100%; max-height: 66cqh; color: var(--accent) }
 

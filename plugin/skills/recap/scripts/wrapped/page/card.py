@@ -57,6 +57,8 @@ def share_card(summary, name, art):
         '<g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">',
         (f'<image href="{h(art["logo"])}" x="55" y="30" width="46" height="46"/>' if art.get("logo") else ""),
         lettering(117 if art.get("logo") else 55, 64, f'Claude Code Wrapped {summary["year"]}', 29, 650),
+        f'<text x="1145" y="62" text-anchor="end" font-size="17" fill="{soft}">'
+        'Unofficial, not affiliated with Anthropic</text>',
         '<path d="M55 91h1090M55 390h1090M55 515h1090" stroke="#615750"/>',
         lettering(55, 160, lead, 29, 450, soft, 720),
         lettering(51, 249, title["name"], 79, 700, orange, 810),

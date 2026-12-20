@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Drive a rendered page in Chrome and check what only a browser can show: moving between slides
-by key, wheel and swipe, the guess, Play and Pause, music on and off, and the card saved as a PNG.
+by key, wheel and swipe, the guess, Play and Pause, the card saved as a PNG and the video saved
+as an MP4.
 
 Usage: uv run --with playwright scripts/check_page_in_chrome.py <page.html> <folder for the PNG>
 Exits 1 when a check fails.
@@ -11,15 +12,6 @@ from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
-# Records every AudioContext the page makes, so its state can be read from outside.
-WATCH_AUDIO = """
-(() => {
-  const Real = window.AudioContext || window.webkitAudioContext;
-  if (!Real) return;
-  window.__audio = [];
-  window.AudioContext = class extends Real { constructor(...a) { super(...a); window.__audio.push(this); } };
-})();
-"""
 SWIPE = """
 (dy) => {
   const touch = (y) => new Touch({ identifier: 1, target: document.body, clientX: 200, clientY: y });
@@ -27,6 +19,23 @@ SWIPE = """
   window.dispatchEvent(new TouchEvent("touchend", { touches: [], changedTouches: [touch(600 - dy)] }));
 }
 """
+
+
+def video_facts(data):
+    """What a player needs from the file: the order of its parts, the picture size, the rate and the count."""
+    order, at = [], 0
+    while at < len(data):
+        size, kind = struct.unpack(">I4s", data[at:at + 8])
+        order.append(kind.decode())
+        at += size
+    header = data.index(b"tkhd") - 4
+    end = header + struct.unpack(">I", data[header:header + 4])[0]
+    width, height = (value >> 16 for value in struct.unpack(">II", data[end - 8:end]))
+    scale = struct.unpack(">I", data[data.index(b"mdhd") + 16:][:4])[0]
+    step = struct.unpack(">I", data[data.index(b"stts") + 16:][:4])[0]
+    pictures = struct.unpack(">I", data[data.index(b"stsz") + 12:][:4])[0]
+    return {"parts": order, "size": (width, height), "per second": scale / step, "pictures": pictures,
+            "h264": b"avcC" in data}
 
 
 def main():
@@ -41,10 +50,8 @@ def main():
             failures.append(name)
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(channel="chrome", headless=True,
-                                    args=["--autoplay-policy=no-user-gesture-required"])
+        browser = p.chromium.launch(channel="chrome", headless=True)
         context = browser.new_context(viewport={"width": 1440, "height": 900}, has_touch=True, accept_downloads=True)
-        context.add_init_script(WATCH_AUDIO)
         page = context.new_page()
         page.on("pageerror", lambda error: problems.append(str(error)))
         page.on("console", lambda message: problems.append(message.text) if message.type == "error" else None)
@@ -89,14 +96,6 @@ def main():
         page.clock.fast_forward(20000)
         check("Pause holds the slide", shown(), [ids[ids.index(at) + 1]])
 
-        page.click("#sound")
-        page.wait_for_function("document.getElementById('sound').getAttribute('aria-pressed') === 'true'")
-        check("music runs once turned on", page.evaluate("window.__audio.map(a => a.state)"), ["running"])
-        page.click("#sound")
-        page.clock.fast_forward(500)
-        page.wait_for_function("window.__audio[0].state === 'closed'")
-        check("music stops once turned off", page.evaluate("window.__audio.map(a => a.state)"), ["closed"])
-
         page.goto(page_file.as_uri() + "#%d" % (ids.index("card") + 1))
         page.reload()
         with page.expect_download() as download:
@@ -118,6 +117,19 @@ def main():
             return seen.size; }""")
         print("     card pictures: %d, distinct colours sampled: %d, PNG: %s (%d bytes)" % (pictures, colours, saved, len(data)))
         check("the card is not a blank rectangle", colours > 3, True)
+
+        page.clock.resume()
+        with page.expect_download(timeout=120000) as download:
+            page.click("#video")
+        saved = out / "video.mp4"
+        download.value.save_as(str(saved))
+        seconds = page.evaluate("Array.from(document.querySelectorAll('main section[data-seconds]'), s => Number(s.dataset.seconds))")
+        check("the video is an MP4 for a phone screen, with its index first", video_facts(saved.read_bytes()),
+              {"parts": ["ftyp", "moov", "mdat"], "size": (1080, 1920), "per second": 30.0,
+               "pictures": round(30 * sum(seconds)), "h264": True})
+        check("the page says the video is saved", page.inner_text("#video-status")[:11], "Video saved")
+        check("the frame the slides were drawn in is gone", page.evaluate("document.querySelectorAll('iframe').length"), 0)
+        print("     video: %s (%d bytes, %d slides, %.1f seconds)" % (saved, saved.stat().st_size, len(seconds), sum(seconds)))
         browser.close()
     check("no script error and no console error", problems, [])
     sys.exit(1 if failures else 0)

@@ -26,7 +26,7 @@ def render(summary, name=None, art=None):
     before, after = asset("shell.html").split("<!-- booklet -->")
     # Substitute the shell before inserting user text so it cannot become a template.
     styles = "\n".join(asset(f) for f in ("base.css", "spreads.css", "charts.css", "reveal.css", "small.css"))
-    scripts = "\n".join(asset(f) for f in ("audio.js", "player.js"))
+    scripts = "\n".join(asset(f) for f in ("tools.js", "player.js", "mp4.js", "video.js"))
     before = (before.replace("/* styles */", styles).replace("{{year}}", h(summary["year"]))
               .replace("{{brand}}", brand))
     after = after.replace("/* player */", scripts)

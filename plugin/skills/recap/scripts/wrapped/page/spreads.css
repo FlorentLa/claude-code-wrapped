@@ -1,7 +1,7 @@
 .cover, .spread, .closing { display: grid; align-items: center; gap: 4cqw }
 .cover { grid-template-columns: .91fr 1.09fr; gap: 1cqw }
 .cover h1 span { display: block; font-size: clamp(40px, 4.8cqw, 88px); font-weight: 500; letter-spacing: -.04em }
-.cover h1 strong { display: block; font-size: clamp(95px, 15.25cqw, 270px); color: var(--accent); font-weight: 650; letter-spacing: -.057em; line-height: .98; margin-left: -.025em }
+.cover h1 strong { display: block; font-size: clamp(95px, 15.25cqw, 270px); color: var(--ivory); font-weight: 650; letter-spacing: -.057em; line-height: .98; margin-left: -.025em }
 .cover h1 span:last-child { font-size: clamp(33px, 4.4cqw, 85px); letter-spacing: -.045em }
 .cover-date { margin-top: clamp(22px, 5.3cqh, 52px) }
 .local { font-size: clamp(14px, 1.25cqw, 20px); color: var(--tint); margin-top: 5px }
@@ -17,7 +17,7 @@
 .pair dd { font-size: clamp(62px, 7.8cqw, 148px) }
 .guess-choices { display: flex; flex-direction: column; gap: 13px }
 .choice { border: 1.5px solid currentColor; border-radius: 999px; font-size: clamp(24px, 3.15cqw, 53px); font-weight: 530; letter-spacing: -.045em; padding: .36em 1em; align-self: stretch; text-align: left }
-.choice:hover:enabled, .choice[aria-pressed="true"] { color: var(--paper); background: var(--ink) }
+.choice:hover:enabled, .choice[aria-pressed="true"] { color: var(--ivory); background: var(--ink) }
 .answer { min-height: 2.7em; padding-top: 16px; font-weight: 550; font-size: clamp(17px, 1.7cqw, 27px) }
 .metric-wall, .records { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5.2cqh 2.6cqw; margin-top: 7cqh }
 #shipped .metric-wall > div:first-child { grid-column: span 2 }
@@ -53,7 +53,7 @@ table.mono tbody th, #tools tbody td:nth-child(2) { font: 500 clamp(15px, 1.65cq
 .notes p { padding: 2cqh 0; border-top: 1px solid var(--rule) }
 #method .notes { columns: 3; column-gap: 3cqw; margin-top: 4cqh; font-size: clamp(12px, 1.12cqw, 19px); line-height: 1.38; letter-spacing: -.012em }
 #method .notes p { break-inside: avoid; padding: 1.2cqh 0 }
-.letter { border: 1px solid var(--rule); border-top: 6px solid var(--fg); padding: 3cqw; background: color-mix(in srgb, var(--paper) 54%, transparent) }
+.letter { border: 1px solid var(--rule); border-top: 6px solid var(--fg); padding: 3cqw; background: color-mix(in srgb, var(--ivory) 54%, transparent) }
 .letter p + p, .letter footer { margin-top: .7em }
 .letter .signature { margin-top: 5px; font-style: italic; font-weight: 650; font-size: 1.25em }
 

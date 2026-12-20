@@ -45,35 +45,45 @@
   "total": 51618500000
  },
  "title": {
-  "key": "conductor",
-  "name": "The Conductor",
-  "line": "You lead a whole section: agents launched, scheduled and kept in time with each other."
+  "key": "orchestrator",
+  "name": "The Orchestrator",
+  "line": "You keep many hands moving at once: agents launched, scheduled and kept in step with each other."
  },
  "title_mix": [
   [
-   "conductor",
-   "The Conductor",
+   "orchestrator",
+   "The Orchestrator",
    0.34
   ],
   [
-   "producer",
-   "The Producer",
-   0.27
-  ],
-  [
-   "digger",
-   "The Crate Digger",
+   "investigator",
+   "The Investigator",
    0.2
   ],
   [
-   "engineer",
-   "The Sound Engineer",
+   "builder",
+   "The Builder",
+   0.19
+  ],
+  [
+   "experimenter",
+   "The Experimenter",
    0.11
   ],
   [
-   "arranger",
-   "The Arranger",
+   "inventor",
+   "The Inventor",
    0.08
+  ],
+  [
+   "architect",
+   "The Architect",
+   0.05
+  ],
+  [
+   "writer",
+   "The Writer",
+   0.03
   ]
  ],
  "habits": [
@@ -81,7 +91,7 @@
   "Tuesdays: 19% of your prompts",
   "Weekends: 16% of your prompts"
  ],
- "one_line": "A conductor at heart: 2,874 agents launched, mostly on Tuesday mornings.",
+ "one_line": "An orchestrator at heart: 2,874 agents launched, mostly on Tuesday mornings.",
  "top_actions": [
   [
    "Files read",
@@ -451,68 +461,68 @@
  "titles_by_month": [
   [
    "2026-02",
-   "digger",
-   "The Crate Digger",
+   "investigator",
+   "The Investigator",
    "launch"
   ],
   [
    "2026-03",
-   "producer",
-   "The Producer",
+   "builder",
+   "The Builder",
    "orbit"
   ],
   [
    "2026-04",
-   "producer",
-   "The Producer",
+   "builder",
+   "The Builder",
    "ledger"
   ],
   [
    "2026-05",
-   "engineer",
-   "The Sound Engineer",
+   "experimenter",
+   "The Experimenter",
    "telemetry"
   ],
   [
    "2026-06",
-   "producer",
-   "The Producer",
+   "builder",
+   "The Builder",
    "tide"
   ],
   [
    "2026-07",
-   "arranger",
-   "The Arranger",
+   "architect",
+   "The Architect",
    "mooring"
   ],
   [
    "2026-08",
-   "producer",
-   "The Producer",
+   "builder",
+   "The Builder",
    "payload"
   ],
   [
    "2026-09",
-   "conductor",
-   "The Conductor",
+   "orchestrator",
+   "The Orchestrator",
    "compass"
   ],
   [
    "2026-10",
-   "conductor",
-   "The Conductor",
+   "orchestrator",
+   "The Orchestrator",
    "voyage"
   ],
   [
    "2026-11",
-   "conductor",
-   "The Conductor",
+   "orchestrator",
+   "The Orchestrator",
    "beacon"
   ],
   [
    "2026-12",
-   "conductor",
-   "The Conductor",
+   "orchestrator",
+   "The Orchestrator",
    "harbor"
   ]
  ],
@@ -767,7 +777,7 @@
  "method_notes": [
   "This page was computed on your machine from two sources Claude Code stores there: the history of the prompt box and the transcripts of your sessions. No network connection was opened.",
   "Hours are sums of short gaps. A gap under 10 minutes between two of your prompts counts as conversation, and a gap under 10 minutes between two steps of one agent counts as work by Claude. Longer gaps count as nothing, and waiting for you is not work. Hours in conversation say nothing about your working hours. Agents working at once is the most agents found at work in the same minute.",
-  "Your title: each kind of action carries a weight, from 1 for a look at a file to 10 for work handed to another agent. Actions are grouped under 5 titles and the heaviest group wins.",
+  "Your title: each kind of action carries a weight, from 1 for a look at a file to 10 for work handed to another agent. Actions are grouped under 7 titles and the heaviest group wins.",
   "This sample holds made-up values."
  ]
 }

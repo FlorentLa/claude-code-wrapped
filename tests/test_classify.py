@@ -70,20 +70,21 @@ class ClassifyTest(unittest.TestCase):
 
     def test_the_title_follows_the_weighted_actions(self):
         edits = weigh(collections.Counter(edit=500, build=300, read=200))
-        self.assertEqual(edits, {"conductor": 0, "producer": 2100, "digger": 200, "engineer": 0, "arranger": 0})
+        self.assertEqual(edits, {"orchestrator": 0, "builder": 2100, "inventor": 0, "architect": 0, "experimenter": 0,
+                                 "investigator": 200, "writer": 0})
         handed = weigh(collections.Counter(edit=500, agent=200, relay=100))
-        self.assertEqual(max(handed, key=handed.get), "conductor")
+        self.assertEqual(max(handed, key=handed.get), "orchestrator")
         looks = weigh(collections.Counter(read=900, peek=900, edit=500))
-        self.assertEqual(max(looks, key=looks.get), "digger")
+        self.assertEqual(max(looks, key=looks.get), "investigator")
 
     def test_the_day_is_cut_in_quarters_from_six(self):
         self.assertEqual([tables.quarter_of(h) for h in (6, 11, 12, 17, 18, 23, 0, 5)], [0, 0, 1, 1, 2, 2, 3, 3])
 
     def test_one_line_for_the_year(self):
         actions = collections.Counter(agent=40, relay=1200, edit=5000)
-        self.assertEqual(story.one_line("conductor", actions, 1, 9),
-                         "A conductor at heart: 1,200 messages between agents, mostly on Tuesday mornings.")
-        self.assertEqual(story.one_line("arranger", collections.Counter(), None, None), "An arranger at heart.")
+        self.assertEqual(story.one_line("orchestrator", actions, 1, 9),
+                         "An orchestrator at heart: 1,200 messages between agents, mostly on Tuesday mornings.")
+        self.assertEqual(story.one_line("builder", collections.Counter(), None, None), "A builder at heart.")
 
     def test_one_model_under_several_names_is_one_model(self):
         for raw in ("claude-opus-5-5", "claude-opus-5-5[1m]", "global.anthropic.claude-opus-5-5[1m]",

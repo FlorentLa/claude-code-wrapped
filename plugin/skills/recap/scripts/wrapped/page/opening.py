@@ -41,7 +41,7 @@ def opening(deck, s, name):
     first, last = s.get("first_day"), s.get("last_day")
     lead = f"{name}, your" if name else "Your"
     dates = f"{day(first)} – {day(last)}" if first and last else ""
-    deck.add("cover", "blue", (
+    deck.add("cover", "orange", (
         '<div class="cover"><div class="cover-copy"><h1 id="heading-cover">'
         f'<span>{h(lead)}</span> <strong>{h(s["year"])}</strong> '
         '<span>with Claude Code</span></h1>'
@@ -57,18 +57,18 @@ def opening(deck, s, name):
             pair += stats([(peak[1], f'Prompts in {month(peak[0])}, your fullest month')])
         story = f'<p class="caption">{h(s["opening_line"])}</p>' if s.get("opening_line") else ""
         left = intro("start", "Day one") + f'<p class="date-stamp">{h(day(first))}</p>' + story
-        deck.add("start", "paper", spread(f'<div>{left}</div>', f'<div class="pair">{pair}</div>'))
+        deck.add("start", "ivory", spread(f'<div>{left}</div>', f'<div class="pair">{pair}</div>'))
     if "prompts" in m:
         lead = intro("guess", "First, a guess", "How many prompts did you type this year?", 2)
-        deck.add("guess", "lilac", spread(lead, guess(m["prompts"])))
+        deck.add("guess", "blush", spread(lead, guess(m["prompts"])))
     count_slide(deck, "numbers", "ink", "Your year, counted", m, YEAR_STATS)
     if s.get("top_actions"):
-        deck.add("actions", "lilac", spread(intro("actions", "The work you leaned on", index=2),
+        deck.add("actions", "blush", spread(intro("actions", "The work you leaned on", index=2),
                  bars(s["top_actions"], "Action", "Count")))
     for key, field, title, label, unit, color, index in (
-        ("commands", "commands", "Commands you ran most", "Command", "Runs", "lime", 0),
+        ("commands", "commands", "Commands you ran most", "Command", "Runs", "orange", 0),
         ("tools", "tools", "Tools beyond the shell", "Server", "Calls", "ink", 3),
-        ("skills", "skills", "Skills you reached for", "Skill", "Uses", "lilac", 2),
+        ("skills", "skills", "Skills you reached for", "Skill", "Uses", "blush", 2),
     ):
         rows = s.get(field)
         if rows:
@@ -80,7 +80,7 @@ def opening(deck, s, name):
         total = s["replies"]
         rows = [(model, number(count), percent(count/total)) for model, count in s["models"]]
         lead = intro("models", "The models behind it", f'Shares of {number(total)} replies, rounded to 0.1%.')
-        deck.add("models", "paper", spread(lead, table(("Model", "Replies", "Share"), rows, "mono")))
+        deck.add("models", "ivory", spread(lead, table(("Model", "Replies", "Share"), rows, "mono")))
     t = s.get("tokens") or {}
     if "total" in t:
         parts = (("input", "Input"), ("output", "Output"), ("cache_read", "Read from cache"),
@@ -97,6 +97,6 @@ def opening(deck, s, name):
                 equivalent = f"about {number(rounded)} {unit}"
             detail += (f'<p class="anchor">At roughly 130,000 output tokens per novel, '
                        f'Claude wrote the equivalent of <b>{equivalent}.</b></p>')
-        deck.add("tokens", "blue", heading("tokens", "Tokens") + total + detail)
-    count_slide(deck, "shipped", "lime", "What you shipped", m, SHIPPED)
+        deck.add("tokens", "ink", heading("tokens", "Tokens") + total + detail)
+    count_slide(deck, "shipped", "orange", "What you shipped", m, SHIPPED)
 

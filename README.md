@@ -1,7 +1,7 @@
 # Claude Code Wrapped
 
 Your year with Claude Code, drawn as a page of slides: how much you and your agents did, the work
-you leaned on, when you work, the words you keep typing, which of five roles you played, and a
+you leaned on, when you work, the words you keep typing, which of seven roles you played, and a
 card you can post.
 
 Everything is computed on your machine from files Claude Code already stores there. No network
@@ -39,17 +39,21 @@ It writes three files and prints where they are, then your title.
 | `claude-wrapped-<year>-card.svg` | The card, 1200 x 630; the page saves it as a PNG |
 | `claude-wrapped-<year>.json` | The numbers every slide is drawn from |
 
-## The five titles
+On the card slide, "Save the video" makes `claude-code-wrapped-<year>.mp4` in your downloads: ten
+slides in 40 seconds, 1080 x 1920, the shape of a phone screen, ready to post or to send to your
+phone. Your browser makes it from the page in a few seconds; it has no sound.
 
-The titles are the roles around a record, to go with the sleeve the page is drawn as.
+## The seven titles
 
 | Title | Earned by |
 |---|---|
-| The Conductor | Agents launched, workflows, schedules, jobs watched, messages between agents |
-| The Producer | Edits, new files, git, build and test commands |
-| The Crate Digger | Files read, searches in code, looks at files and logs, web pages |
-| The Sound Engineer | Scripts, commands on remote machines, renders, steps in a browser, pipeline checks |
-| The Arranger | Notes, plans, memory notes, merge requests, issues, documents, chat |
+| The Orchestrator | Agents launched, workflows, schedules, jobs watched, messages between agents |
+| The Builder | Edits to files, git, build and test commands |
+| The Inventor | New files, renders |
+| The Architect | Plans, merge requests, memory notes |
+| The Experimenter | Scripts, commands on remote machines, steps in a browser, pipeline checks |
+| The Investigator | Files read, searches in code, looks at files and logs, web pages |
+| The Writer | Notes, documents, issues, chat, files shown to you |
 
 Each call carries a weight that says how much it sets in motion: 1 for a look, 2 for a run or a
 step outside the project, 3 for a change on disk, 5 for a recorded decision or for keeping agents
@@ -90,10 +94,14 @@ laptop.
 - Some slides quote you: frequent words, sayings and one word per month, taken from typed prompts
   once pasted text, code, links and paths are removed, and only when at least four prompts contain
   them. Other slides name your skills, your tools, your agents and your project folders. The card
-  has none of this, and `--counts-only` removes it from the page.
+  and the video have none of this, and `--counts-only` removes it from the page.
+- The video is made inside the page, by the browser's own encoder. The page cannot open a network
+  connection, so the video goes nowhere but your downloads.
 - The logo and the mascot are Anthropic's. They are read from the Claude Code extension of your
   editor when it is installed and are not part of this repository; without it the card and the
   page carry no picture.
+- The colours are Claude Code's: its orange, the deeper orange of its buttons, its ivory and the
+  dark of its mascot's eye.
 
 ## Known limits
 
@@ -104,6 +112,8 @@ laptop.
   transcripts do and repeats a reply's tokens for each of its rows.
 - A session an agent drove through a real prompt box, and whose transcript was kept, counts as
   yours.
+- The video needs a browser that encodes H.264: Chrome, Edge, Firefox and Safari do. It is
+  checked in Chrome, in Firefox and in WebKit, the engine of Safari.
 - An MCP tool is recognised by what its name says (an issue, a pipeline, a merge request, a
   browser); a tool whose name says none of these is counted as a tool call and nothing more.
 
@@ -116,5 +126,6 @@ laptop.
 | `plugin/skills/recap/scripts/wrapped/` | Counting: `reader`, `scan`, `collect`, `history`, `shapes`, `words`, `memory`, `summarise`, `story`, and the tables in `tables` and `classify`; `brand` finds Claude Code's own pictures |
 | `plugin/skills/recap/scripts/wrapped/page/` | The slides and the card, drawn from the summary |
 | `tests/` | `python3 -m unittest discover -s tests`; CI runs them on Python 3.8 and 3.12 |
-| `scripts/` | `print_summary.py` prints the numbers; `preview_page.py` draws the page from a summary file; `check_page_in_chrome.py` drives a page in Chrome (keys, wheel, swipe, Play, music, the card as a PNG) with `uv run --with playwright` |
+| `scripts/` | `print_summary.py` prints the numbers; `preview_page.py` draws the page from a summary file; `check_page_in_chrome.py` drives a page in Chrome (keys, wheel, swipe, Play, the card as a PNG, the video as an MP4) and `save_video.py` saves the video from Chrome, Firefox or WebKit, both with `uv run --with playwright` |
 | `spikes/transcript-scan/` | What the transcripts hold and what a full pass costs |
+| `spikes/video-export/` | How a page becomes an MP4 inside the browser, with no library |

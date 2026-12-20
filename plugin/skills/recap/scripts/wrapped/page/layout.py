@@ -8,6 +8,9 @@ from .formatting import h, number
 ORDER = ("cover", "guess", "numbers", "start", "rhythm", "week", "clock", "words", "sayings", "folders",
          "actions", "commands", "tools", "skills", "models", "tokens", "shipped", "agents", "learned",
          "standout", "records", "growth", "months", "title", "line", "note", "card", "method", "closing")
+# The slides of the video, with the seconds each one stays: counts and the title, never a name or a word of yours.
+STORY = {"cover": 2.5, "numbers": 4.5, "rhythm": 4, "clock": 4.5, "actions": 4, "tokens": 4, "shipped": 4,
+         "title": 5, "line": 4, "closing": 3}
 
 
 class Deck:
@@ -22,8 +25,10 @@ class Deck:
         """The slides that were added, in the deck's order; all but the first start hidden."""
         keys = [key for key in ORDER if key in self.slides]
         return [f'<section id="{key}" data-theme="{self.slides[key][0]}" aria-roledescription="slide" '
-                f'aria-labelledby="heading-{key}"{" hidden" if key != keys[0] else ""}><div class="frame">'
-                f'<div class="composition">{self.slides[key][1]}</div></div></section>' for key in keys]
+                f'aria-labelledby="heading-{key}"'
+                + (f' data-seconds="{STORY[key]}"' if key in STORY else "") + (" hidden" if key != keys[0] else "")
+                + f'><div class="frame"><div class="composition">{self.slides[key][1]}</div></div></section>'
+                for key in keys]
 
 
 def heading(key, title):

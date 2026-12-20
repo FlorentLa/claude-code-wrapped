@@ -3,7 +3,6 @@
   const byId = id => document.getElementById(id);
   const slides = Array.from(document.querySelectorAll("main section"));
   const play = byId("play");
-  const sound = byId("sound");
   const previous = byId("prev");
   const next = byId("next");
   const progress = byId("progress");
@@ -11,24 +10,6 @@
   let playing = false;
   let timer;
   let resizeFrame;
-
-  function fit() {
-    const frame = slides[index].querySelector(".frame");
-    const page = frame.firstElementChild;
-    page.style.transform = "";
-    // Unusually long totals still belong to the column their label identifies.
-    for (const value of page.querySelectorAll(".stats dd, .token-total")) {
-      value.style.fontSize = "";
-      if (value.scrollWidth > value.clientWidth && value.clientWidth) {
-        const size = parseFloat(getComputedStyle(value).fontSize);
-        value.style.fontSize = size * value.clientWidth / value.scrollWidth * .98 + "px";
-      }
-    }
-    const style = getComputedStyle(frame);
-    const room = frame.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
-    const scale = Math.min(1, room / page.offsetHeight);
-    if (scale < 1) page.style.transform = "scale(" + Math.max(.01, scale) + ")";
-  }
 
   function setPlay(active) {
     clearTimeout(timer);
@@ -66,7 +47,7 @@
       title.focus({ preventScroll: true });
     }
     byId("announcement").textContent = "Slide " + label + ". " + title.textContent;
-    fit();
+    fit(slides[index]);
     setPlay(playing && !next.disabled);
   }
 
@@ -83,7 +64,7 @@
   window.addEventListener("hashchange", () => fromHash(false));
   window.addEventListener("resize", () => {
     cancelAnimationFrame(resizeFrame);
-    resizeFrame = requestAnimationFrame(fit);
+    resizeFrame = requestAnimationFrame(() => fit(slides[index]));
   });
   document.addEventListener("keydown", event => {
     if (event.altKey || event.metaKey || event.ctrlKey || event.defaultPrevented) return;
@@ -132,25 +113,8 @@
     const choices = button.parentElement;
     choices.querySelectorAll("button").forEach(other => other.setAttribute("aria-pressed", String(other === button)));
     choices.nextElementSibling.textContent = button.dataset.feedback + " You typed " + choices.dataset.total + " prompts.";
-    fit();
+    fit(slides[index]);
   }));
-
-  sound.hidden = !(window.AudioContext || window.webkitAudioContext);
-  sound.addEventListener("click", async () => {
-    let active = sound.getAttribute("aria-pressed") !== "true";
-    sound.disabled = true;
-    try {
-      if (active) await music.start(); else music.stop();
-    } catch {
-      music.stop();
-      active = false;
-    }
-    sound.disabled = false;
-    sound.setAttribute("aria-pressed", String(active));
-    const label = active ? "Turn music off" : "Turn music on";
-    sound.title = label;
-    sound.setAttribute("aria-label", label);
-  });
 
   const download = byId("download");
   if (download) download.addEventListener("click", async () => {
@@ -168,14 +132,7 @@
       canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
       const png = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
       if (!png) throw new Error("PNG unavailable");
-      const href = URL.createObjectURL(png);
-      const link = document.createElement("a");
-      link.href = href;
-      link.download = "claude-code-wrapped-" + document.querySelector(".edition").textContent.split(" ")[0] + ".png";
-      document.body.append(link);
-      link.click();
-      link.remove();
-      setTimeout(() => URL.revokeObjectURL(href), 8000);
+      save(png, "png");
       byId("download-status").textContent = "Card saved as a PNG.";
     } catch {
       const status = byId("download-status");

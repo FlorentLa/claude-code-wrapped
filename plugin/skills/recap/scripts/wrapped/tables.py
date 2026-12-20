@@ -51,27 +51,32 @@ ACTIONS = {
     "skill": "Skills called",
 }
 
-# title key -> (title, one line, {action: weight}). The titles are the roles around a record, to
-# go with the sleeve the page is drawn as. A weight says how much one call sets in motion: 1 for
+# title key -> (title, one line, {action: weight}). A weight says how much one call sets in motion: 1 for
 # a look, 2 for a run or a step outside the project, 3 for a change on disk, 5 for a recorded
 # decision or for keeping agents in step, 10 for work handed to another agent. Unweighted, looking
 # at files would decide every title.
 TITLES = {
-    "conductor": ("The Conductor",
-                  "You lead a whole section: agents launched, scheduled and kept in time with each other.",
-                  {"agent": 10, "workflow": 10, "schedule": 10, "watch": 5, "relay": 5}),
-    "producer": ("The Producer",
-                 "You get the record made: edits, new files and builds until it holds together.",
-                 {"edit": 3, "create": 3, "build": 2}),
-    "digger": ("The Crate Digger",
-               "You go through everything before you touch it: files read, code searched, pages looked up.",
-               {"read": 1, "find": 1, "peek": 1, "lookup": 2}),
-    "engineer": ("The Sound Engineer",
-                 "You trust the meters: scripts, machines, browsers and pipelines run to hear what really happens.",
-                 {"script": 2, "remote": 2, "render": 2, "browse": 2, "pipeline": 2}),
-    "arranger": ("The Arranger",
-                 "You write the parts before anyone plays: plans, notes, issues and reviews that say where the work goes.",
-                 {"note": 3, "plan": 5, "memory": 5, "review": 5, "show": 5, "issue": 2, "doc": 2, "chat": 2}),
+    "orchestrator": ("The Orchestrator",
+                     "You keep many hands moving at once: agents launched, scheduled and kept in step with each other.",
+                     {"agent": 10, "workflow": 10, "schedule": 10, "watch": 5, "relay": 5}),
+    "builder": ("The Builder",
+                "You change what is there until it holds: edits, builds and tests, one commit after another.",
+                {"edit": 3, "build": 2}),
+    "inventor": ("The Inventor",
+                 "You start from an empty page: new files and new pictures that did not exist this morning.",
+                 {"create": 3, "render": 2}),
+    "architect": ("The Architect",
+                  "You decide before you build: plans, reviews and the notes Claude keeps for next time.",
+                  {"plan": 5, "review": 5, "memory": 5}),
+    "experimenter": ("The Experimenter",
+                     "You run it to see what really happens: scripts, remote machines, browsers and pipelines.",
+                     {"script": 2, "remote": 2, "browse": 2, "pipeline": 2}),
+    "investigator": ("The Investigator",
+                     "You look at everything before you touch it: files read, code searched, pages looked up.",
+                     {"read": 1, "find": 1, "peek": 1, "lookup": 2}),
+    "writer": ("The Writer",
+               "You put the work into words others can act on: notes, documents, issues and messages.",
+               {"note": 3, "doc": 2, "issue": 2, "chat": 2, "show": 5}),
 }
 
 # The day in quarters, from 06:00.

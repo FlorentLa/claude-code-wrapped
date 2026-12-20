@@ -2,15 +2,17 @@
 :root {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
-  --ink: #191a30; --blue: #3735bc; --lime: #e1fa76; --lilac: #c7c8ff; --paper: #f2f3fb;
+  /* Claude Code's own colours: its orange, the deeper orange of its buttons, its ivory, the dark of its mascot's eye. */
+  --orange: #d97757; --clay: #c6613f; --ivory: #faf9f5; --ink: #20110a;
   --edge: clamp(20px, 4.5vw, 96px);
   -webkit-text-size-adjust: 100%;
 }
-[data-theme="blue"] { --bg: var(--blue); --fg: #f6f7ff; --accent: var(--lime); --tint: var(--lilac) }
-[data-theme="lilac"] { --bg: var(--lilac); --fg: var(--ink); --accent: #3433a8; --tint: #474775 }
-[data-theme="paper"] { --bg: var(--paper); --fg: var(--ink); --accent: #3834bc; --tint: #50516b }
-[data-theme="lime"] { --bg: var(--lime); --fg: var(--ink); --accent: #3b397b; --tint: #4b502e }
-[data-theme="ink"] { --bg: var(--ink); --fg: var(--paper); --accent: var(--lime); --tint: var(--lilac) }
+[data-theme="orange"] { --bg: var(--orange); --fg: var(--ink); --accent: var(--ivory); --tint: #49271b }
+[data-theme="blush"] { --bg: #f4e2d9; --fg: var(--ink); --accent: #a64929; --tint: #665b55 }
+[data-theme="ivory"] { --bg: var(--ivory); --fg: var(--ink); --accent: var(--clay); --tint: #665b55 }
+[data-theme="ink"] { --bg: var(--ink); --fg: var(--ivory); --accent: var(--orange); --tint: #eeccbe }
+/* Ivory on orange is for pictures and large figures; small text there stays dark. */
+[data-theme="orange"] :is(.day-action, .bar-row dd) { color: var(--fg) }
 html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none }
 main { touch-action: pinch-zoom }
 body {
@@ -50,9 +52,8 @@ h3 { font-size: clamp(16px, 1.45cqw, 23px); font-weight: 600; letter-spacing: -.
 #play svg { width: 15px; height: 15px; fill: currentColor }
 .icon-control { width: 44px }
 .icon-control svg, .download svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round }
-#sound { border-color: transparent }
-.audible, .pause-icon, [aria-pressed="true"] .muted, [aria-pressed="true"] .play-icon { display: none }
-[aria-pressed="true"] .audible, [aria-pressed="true"] .pause-icon { display: inline }
+.pause-icon, [aria-pressed="true"] .play-icon { display: none }
+[aria-pressed="true"] .pause-icon { display: inline }
 #progress { margin: 0 12px; flex: 1; height: 3px; background: var(--soft); position: relative }
 #progress i { display: block; width: var(--position, 0%); height: 100%; background: var(--accent) }
 #position { white-space: nowrap; font-variant-numeric: tabular-nums }

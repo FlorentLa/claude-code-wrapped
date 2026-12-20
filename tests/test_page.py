@@ -47,6 +47,7 @@ def sample():
 ORDER = ("cover guess numbers start rhythm week clock words sayings folders actions commands tools "
          "skills models tokens shipped agents learned standout records growth months title line "
          "note card method closing").split()
+VIDEO = "cover numbers rhythm clock actions tokens shipped title line closing".split()
 OPTIONAL = {"skills": ["skills"], "agent_kinds": ["agents"], "folders": ["folders"],
             "words": ["words", "sayings"], "learned": ["learned"], "first_and_latest": ["growth"],
             "quarters": ["clock"], "tools": ["tools"], "titles_by_month": ["months"]}
@@ -92,7 +93,7 @@ class TestPage(unittest.TestCase):
         for expected, key in (("3 novels", "tokens"), ("22.5%", "models"), ("1,385", "start"),
                               ("Wednesday at 11:00", "week"), ("180 prompts", "week"),
                               ("104.2", "growth"), ("14,620", "standout"),
-                              ("The Conductor", "title"), ("Until 2027.", "note")):
+                              ("The Orchestrator", "title"), ("Until 2027.", "note")):
             self.assertIn(expected, sections.text(key))
         for row in s["titles_by_month"]:
             self.assertIn(row[-1], sections.text("months"))
@@ -126,7 +127,7 @@ class TestPage(unittest.TestCase):
             sections = Sections(render(variant)[0])
             self.assertIn("words" if present == "cloud" else "sayings", sections.slides)
             self.assertNotIn("words" if absent == "cloud" else "sayings", sections.slides)
-            self.assertIn("The Crate Digger", sections.text("months"))
+            self.assertIn("The Investigator", sections.text("months"))
             self.assertNotIn("None", sections.text("months"))
 
     def test_plain_text_is_inert_even_in_a_name_or_label(self):
@@ -189,6 +190,34 @@ class TestPage(unittest.TestCase):
         for node in root.iter():
             self.assertIn(node.tag.rsplit("}", 1)[-1], allowed)
             self.assertFalse(any("href" in attr for attr in node.attrib))
+
+    def test_the_video_is_cut_from_slides_that_hold_no_name_and_no_word(self):
+        probe = "NAME-PROBE"
+        s = sample()
+        for rows in (s["tools"], s["skills"], s["agent_kinds"], s["folders"], s["words"]["cloud"],
+                     s["words"]["phrases"]):
+            for row in rows:
+                row[:] = [probe if isinstance(cell, str) else cell for cell in row]
+        for row in s["titles_by_month"]:
+            row[3] = probe
+        sections = Sections(render(s, "Alex")[0])
+        seconds = {attrs["id"]: float(attrs["data-seconds"]) for tag, attrs in sections.tags
+                   if tag == "section" and "data-seconds" in attrs}
+        self.assertEqual(list(seconds), VIDEO)
+        self.assertEqual(sum(seconds.values()), 39.5)
+        for key in ("tools", "skills", "agents", "folders", "words", "sayings", "months"):
+            self.assertIn(probe, sections.text(key))  # the probe is drawn wherever a name or a word goes
+        for key in VIDEO:
+            self.assertNotIn(probe, sections.text(key))
+
+    def test_the_card_slide_offers_the_card_and_the_video(self):
+        def offered(summary):
+            tags = Sections(render(summary)[0]).tags
+            return [attrs.get("id") for tag, attrs in tags if tag == "button" and attrs.get("class") == "download"]
+        self.assertEqual(offered(sample()), ["download", "video"])
+        untitled = sample()
+        del untitled["title"]
+        self.assertEqual(offered(untitled), [])
 
     def test_without_claude_codes_pictures_each_title_has_its_own_mark_on_the_record(self):
         s = sample()

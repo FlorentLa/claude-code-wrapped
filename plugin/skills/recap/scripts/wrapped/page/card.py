@@ -13,7 +13,7 @@ FACTS = (("prompts", "Prompts you typed"),
 HOURS = ("talk_hours", "agent_hours")
 
 
-def lettering(x, y, content, size, weight=500, fill="#f2f3fb", limit=None):
+def lettering(x, y, content, size, weight=500, fill="#faf9f5", limit=None):
     # Long names and titles stay on their own line in a system-font rasterizer.
     fit = ""
     if limit and len(str(content)) * size * 0.58 > limit:
@@ -47,19 +47,19 @@ def share_card(summary, name, art):
     """The card holds counts and the title only; its pictures are Claude Code's own, when found."""
     title = summary["title"]
     counts = summary["counts"]
-    lime = "#e1fa76"
-    lilac = "#c7c8ff"
+    orange = "#d97757"
+    soft = "#eeccbe"
     lead = (f"{name}, your" if name else "Your") + f' title for {summary["year"]}'
     drawn = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" '
         'viewBox="0 0 1200 630" role="img" aria-label="Claude Code Wrapped share card">',
-        '<rect width="1200" height="630" fill="#191a30"/>',
+        '<rect width="1200" height="630" fill="#20110a"/>',
         '<g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">',
         (f'<image href="{h(art["logo"])}" x="55" y="30" width="46" height="46"/>' if art.get("logo") else ""),
         lettering(117 if art.get("logo") else 55, 64, f'Claude Code Wrapped {summary["year"]}', 29, 650),
-        '<path d="M55 91h1090M55 390h1090M55 515h1090" stroke="#60617c"/>',
-        lettering(55, 160, lead, 29, 450, lilac, 720),
-        lettering(51, 249, title["name"], 79, 700, lime, 810),
+        '<path d="M55 91h1090M55 390h1090M55 515h1090" stroke="#615750"/>',
+        lettering(55, 160, lead, 29, 450, soft, 720),
+        lettering(51, 249, title["name"], 79, 700, orange, 810),
     ]
     drawn.append(paragraph(55, 275, title["line"], 802, 101, 27))
     if art.get("mascot"):
@@ -68,7 +68,7 @@ def share_card(summary, name, art):
         x = 55 + i*278
         value = whole(counts[field]) if field in HOURS else counts[field]
         drawn.append(lettering(x, 452, number(value), 48, 650, limit=252))
-        drawn.append(lettering(x, 488, label, 23, 400, lilac))
+        drawn.append(lettering(x, 488, label, 23, 400, soft))
     drawn.append(paragraph(55, 538, summary["one_line"], 1090, 76, 28))
     return "".join(drawn) + "</g></svg>"
 

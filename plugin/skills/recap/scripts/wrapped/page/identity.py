@@ -73,36 +73,39 @@ def identity(deck, s, name, art):
                  + stats(values, "agent-facts") + '</div>', bars(s["agent_kinds"], "Kind of agent", "Runs")))
     if s.get("folders"):
         rows = [(folder, number(sessions), number(prompts)) for folder, sessions, prompts in s["folders"]]
-        deck.add("folders", "paper", spread(intro("folders", "Your projects", index=1),
+        deck.add("folders", "ivory", spread(intro("folders", "Your projects", index=1),
                  table(("Folder", "Sessions", "Prompts"), rows, "mono")))
     learned = s.get("learned")
     if learned:
         labels = {"feedback": "Ways of working you taught it", "user": "Things it knows about you",
                   "project": "Facts about your projects", "reference": "Pointers it keeps"}
         rows = [(kind, labels.get(kind, kind), number(count)) for kind, count in learned.items()]
-        deck.add("learned", "lilac", spread(intro("learned", "What Claude learned", index=2),
+        deck.add("learned", "blush", spread(intro("learned", "What Claude learned", index=2),
                  table(("Kind", "What it remembers", "Count"), rows)))
     if s.get("titles_by_month"):
-        deck.add("months", "paper", heading("months", "A title for each month") + calendar_tiles(s["titles_by_month"]))
+        deck.add("months", "ivory", heading("months", "A title for each month") + calendar_tiles(s["titles_by_month"]))
     if s.get("title"):
-        deck.add("title", "blue", title_spread(s, art))
+        deck.add("title", "ink", title_spread(s, art))
     if s.get("one_line"):
-        deck.add("line", "lime", '<div class="quote">' + heading("line", "The short version")
+        deck.add("line", "orange", '<div class="quote">' + heading("line", "The short version")
                  + f'<blockquote>{h(s["one_line"])}</blockquote>{motif(2)}</div>')
     letter = note(s, name)
     if letter:
-        deck.add("note", "lilac", spread(intro("note", "A note from Claude", index=1), letter))
+        deck.add("note", "blush", spread(intro("note", "A note from Claude", index=1), letter))
     card = ""
     if s.get("title") and s.get("one_line") and all(k in m for k, _ in FACTS):
         card = share_card(s, name, art)
-        control = ('<button class="download" id="download"><svg viewBox="0 0 24 24" aria-hidden="true">'
-                   '<path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>Save the card</button>'
-                   '<span class="sr" id="download-status" aria-live="polite"></span>')
-        deck.add("card", "paper", '<div class="card-layout"><div>' + heading("card", "Take the card") + control
+        control = ('<div class="takeaway"><button class="download" id="download"><svg viewBox="0 0 24 24" '
+                   'aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>Save the card</button>'
+                   '<button class="download" id="video"><svg viewBox="0 0 24 24" aria-hidden="true">'
+                   '<path d="M7 3h10v18H7zm3 6v6l5-3z"/></svg>Save the video</button></div>'
+                   '<span class="sr" id="download-status" aria-live="polite"></span>'
+                   '<p id="video-status" aria-live="polite"></p>')
+        deck.add("card", "ivory", '<div class="card-layout"><div>' + heading("card", "Take the card") + control
                  + f'</div><div id="share-art">{card}</div></div>')
     if s.get("method_notes"):
         paragraphs = "".join(f'<p>{h(text)}</p>' for text in s["method_notes"])
-        deck.add("method", "paper", heading("method", "Method") + f'<div class="notes">{paragraphs}</div>')
+        deck.add("method", "ivory", heading("method", "Method") + f'<div class="notes">{paragraphs}</div>')
     deck.add("closing", "ink", f'<div class="closing"><div><h2 id="heading-closing">That was {int(s["year"])}.</h2>'
              f'<p class="farewell">Same time next year.</p></div>{motif(0)}</div>')
     return card

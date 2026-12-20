@@ -104,7 +104,9 @@
   #method .notes p { font-size: 12px; padding: .7cqh 0 }
   .card-layout { gap: 4cqh }
   .card-layout > div:first-child { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px }
-  .download { padding: 10px 14px; margin: 0; font-size: 14px }
+  .download { padding: 10px 14px; font-size: 14px }
+  .takeaway { margin: 0 }
+  #video-status { flex-basis: 100%; margin: 0; font-size: 12px }
   .closing { gap: 2cqh }
   .closing h2 { font-size: 16cqw }
   .farewell { font-size: 9.2cqw }

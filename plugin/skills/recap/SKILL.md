@@ -1,6 +1,6 @@
 ---
 name: recap
-description: Draw the user's Claude Code Wrapped, their year with Claude Code as a page of slides, the role they played (such as The Conductor) and a card they can post, computed on their machine. Use when the user asks for their year with Claude Code, their Claude Code Wrapped, a recap of their usage, their title or their card.
+description: Draw the user's Claude Code Wrapped, their year with Claude Code as a page of slides, the role they played (such as The Orchestrator) and a card they can post, computed on their machine. Use when the user asks for their year with Claude Code, their Claude Code Wrapped, a recap of their usage, their title or their card.
 ---
 
 # Claude Code Wrapped
@@ -29,8 +29,9 @@ It prints four lines: `Page:`, `Card:`, `Numbers:` and `Title:`.
 - Tell them the title.
 - Open the page: with this session's tool for showing a file if it has one, otherwise `open` on
   macOS or `xdg-open` on Linux.
-- Say that the arrow keys or Play move through the slides and that "Save the card" on the card
-  slide writes the card as a PNG. Give the path of the card.
+- Say that the arrow keys or Play move through the slides and that the card slide has two
+  buttons: "Save the card" writes the card as a PNG, and "Save the video" writes a 40-second
+  video shaped for a phone screen into their downloads. Give the path of the card.
 - `Numbers:` is the file every figure on the slides comes from. Mention it when they question one.
 
 ## Facts for their questions
@@ -39,7 +40,8 @@ It prints four lines: `Page:`, `Card:`, `Numbers:` and `Title:`.
 |---|---|
 | Does anything leave my machine? | No. The command opens no network connection and the page loads nothing. |
 | What does it read? | The history of the prompt box and the session transcripts in Claude Code's folder. |
-| Can I forward it? | The card holds the title and four counts. The page also shows words they type often and the names of their skills, tools, agents and project folders; `--counts-only` draws it without those. |
+| Can I forward it? | The card holds the title and four counts, and the video holds counts and the title. The page also shows words they type often and the names of their skills, tools, agents and project folders; `--counts-only` draws it without those. |
+| Where does the video go? | Into the browser's downloads. The browser makes it from the page; it is not uploaded. |
 | Why are Claude's numbers a minimum? | Claude Code deletes old transcripts. The Method slide says how many sessions still have one. |
 
 ## If the command fails

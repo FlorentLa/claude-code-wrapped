@@ -30,9 +30,11 @@
 .quote .motif { width: 100%; color: var(--accent) }
 .card-layout { display: grid; grid-template-columns: .37fr 1fr; align-items: center; gap: 3cqw }
 #share-art { min-width: 0 }
-#share-art svg { display: block; width: 100%; height: auto; max-height: 79cqh; box-shadow: 0 12px 34px #191a3022 }
-.download { margin-top: 3cqh; border-color: var(--fg); background: var(--fg); color: var(--bg); font-size: clamp(15px, 1.2cqw, 22px); padding: 13px 22px; font-weight: 600 }
-.download:hover:enabled { background: var(--accent); color: var(--paper) }
+#share-art svg { display: block; width: 100%; height: auto; max-height: 79cqh; box-shadow: 0 12px 34px #20110a22 }
+.takeaway { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 3cqh }
+#video-status { min-height: 1.5em; margin-top: 1.6cqh; font: 500 clamp(12px, .98vw, 16px)/1.5 var(--mono); color: var(--tint) }
+.download { border-color: var(--fg); background: var(--fg); color: var(--bg); font-size: clamp(15px, 1.2cqw, 22px); padding: 13px 22px; font-weight: 600 }
+.download:hover:enabled { background: var(--accent); color: var(--ivory) }
 .closing { grid-template-columns: 1.2fr .8fr }
 .closing h2 { color: var(--accent); font-size: clamp(65px, 8.25cqw, 160px); text-wrap: balance }
 .farewell { font-size: clamp(31px, 4.1cqw, 78px); margin-top: 2vh }

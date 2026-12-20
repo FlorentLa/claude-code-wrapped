@@ -21,7 +21,7 @@ def month_chart(months):
 
 def heat_color(count, peak):
     amount = count/peak if peak else 0
-    start, end = (224, 226, 241), (48, 47, 181)
+    start, end = (241, 230, 223), (198, 97, 63)
     return "#" + "".join(f"{round(a+(b-a)*amount):02x}" for a, b in zip(start, end))
 
 
@@ -72,12 +72,12 @@ def rhythm(deck, s):
         if "days_in_a_row" in m:
             foot.append(("Days in a row", f'{number(m["days_in_a_row"])} days'))
         facts = "".join(f'<div><dt>{h(k)}</dt><dd>{h(v)}</dd></div>' for k, v in foot)
-        deck.add("rhythm", "paper", heading("rhythm", "When you work") + month_chart(s["months"])
+        deck.add("rhythm", "ivory", heading("rhythm", "When you work") + month_chart(s["months"])
                  + f'<dl class="strip">{facts}</dl>')
     if s.get("first_and_latest"):
-        deck.add("growth", "lilac", heading("growth", "From start to now") + comparison(s["first_and_latest"]))
+        deck.add("growth", "blush", heading("growth", "From start to now") + comparison(s["first_and_latest"]))
     if s.get("week_grid") and all(s["week_grid"]):
-        deck.add("week", "paper", heading("week", "A week of yours") + heatmap(s["week_grid"]))
+        deck.add("week", "ivory", heading("week", "A week of yours") + heatmap(s["week_grid"]))
     if s.get("quarters"):
         panels = []
         for part, count, action in s["quarters"]:
@@ -85,7 +85,7 @@ def rhythm(deck, s):
                           f'<p>Prompts</p><p class="day-action">{h(action)}</p></li>')
         lead = intro("clock", "Around the clock",
                      "What stood out in each quarter of your day, set against the whole day.")
-        deck.add("clock", "lime", lead + f'<ul class="day-panels">{"".join(panels)}</ul>')
+        deck.add("clock", "orange", lead + f'<ul class="day-panels">{"".join(panels)}</ul>')
     big = s.get("standout_day")
     if big:
         stamp = f'{calendar.day_name[big["weekday"]]}, {day(big["date"])}'
@@ -96,11 +96,11 @@ def rhythm(deck, s):
         deck.add("standout", "ink", spread(lead, poster))
     words = s.get("words") or {}
     if words.get("cloud"):
-        deck.add("words", "lilac", intro("words", "Words you kept typing", "Number of prompts containing each word.")
+        deck.add("words", "blush", intro("words", "Words you kept typing", "Number of prompts containing each word.")
                  + word_cloud(words["cloud"]))
     if words.get("phrases"):
         rows = [(f'“{phrase}”', count) for phrase, count in words["phrases"]]
-        deck.add("sayings", "blue", spread(intro("sayings", "Your sayings", index=3),
+        deck.add("sayings", "ink", spread(intro("sayings", "Your sayings", index=3),
                  bars(rows, "Phrase", "Count")))
     fields = (("longest_session_prompts", "Prompts in your longest session"),
               ("most_sessions_in_a_day", "Most sessions in one day"),
@@ -111,5 +111,5 @@ def rhythm(deck, s):
               ("interruptions", "Times you stopped Claude mid-turn"))
     values = [(m[k], label) for k, label in fields if k in m]
     if values:
-        deck.add("records", "paper", heading("records", "Your records") + stats(values, "records"))
+        deck.add("records", "ivory", heading("records", "Your records") + stats(values, "records"))
 

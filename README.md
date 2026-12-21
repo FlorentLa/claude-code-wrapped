@@ -115,6 +115,7 @@ laptop.
   yours.
 - The video needs a browser that encodes H.264: Chrome, Edge, Firefox and Safari do. It is
   checked in Chrome, in Firefox and in WebKit, the engine of Safari.
+- In Firefox the video's strong colours come out a little darker than on the page.
 - An MCP tool is recognised by what its name says (an issue, a pipeline, a merge request, a
   browser); a tool whose name says none of these is counted as a tool call and nothing more.
 
@@ -128,5 +129,3 @@ laptop.
 | `plugin/skills/recap/scripts/wrapped/page/` | The slides and the card, drawn from the summary |
 | `tests/` | `python3 -m unittest discover -s tests`; CI runs them on Python 3.8 and 3.12 |
 | `scripts/` | `print_summary.py` prints the numbers; `preview_page.py` draws the page from a summary file; `check_page_in_chrome.py` drives a page in Chrome (keys, wheel, swipe, Play, the card as a PNG, the video as an MP4) and `save_video.py` saves the video from Chrome, Firefox or WebKit, both with `uv run --with playwright` |
-| `spikes/transcript-scan/` | What the transcripts hold and what a full pass costs |
-| `spikes/video-export/` | How a page becomes an MP4 inside the browser, with no library |

@@ -13,12 +13,11 @@ endorsed by Anthropic. Claude and Claude Code are trademarks of Anthropic.
 ## Install
 
 ```bash
-claude plugin marketplace add <address of this repository>
+claude plugin marketplace add https://github.com/FlorentLa/claude-code-wrapped
 claude plugin install wrapped@claude-code-wrapped
 ```
 
-The address is the one `git clone` takes, or `owner/name` for a repository on GitHub. Then, in a
-new Claude Code session, ask for your year with Claude Code or type `/wrapped:recap`.
+Then, in a new Claude Code session, ask for your year with Claude Code or type `/wrapped:recap`.
 
 The script also runs on its own, with Python 3.8 or newer and no package to install:
 

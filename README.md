@@ -1,8 +1,10 @@
 # Claude Code Wrapped
 
-Your year with Claude Code, drawn as a page of slides: how much you and your agents did, the work
-you leaned on, when you work, the words you keep typing, which of seven roles you played, and a
-card you can post.
+A year in review for Claude Code, as a plugin. It reads the usage Claude Code already keeps on
+your machine and draws your year as a page of slides, a card you can post and a 40-second video
+for a phone screen: how much you and your agents did (sessions, prompts, hours, tokens, tool
+calls, commits), the work you leaned on, when you work, the words you keep typing and which of
+seven roles you played.
 
 Everything is computed on your machine from files Claude Code already stores there. No network
 connection is opened.

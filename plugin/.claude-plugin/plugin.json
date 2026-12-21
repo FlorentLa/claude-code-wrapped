@@ -1,13 +1,23 @@
 {
   "name": "wrapped",
   "version": "0.1.0",
-  "description": "Your year with Claude Code as a page of slides and a card you can post: how much you and your agents did, when you work, the words you keep typing, and which of seven roles you played, such as The Orchestrator. Ask for your year with Claude Code in any session. Unofficial: not affiliated with Anthropic. Computed on your machine; no network connection is opened.",
+  "description": "A year in review for Claude Code: your sessions, prompts, hours, tokens, tool calls, agents and commits as a page of slides, a card you can post and a 40-second phone video, with which of seven roles you played, such as The Orchestrator. Ask for your year with Claude Code in any session. Unofficial: not affiliated with Anthropic. Computed on your machine; no network connection is opened.",
   "author": {
     "name": "FlorentLa"
   },
   "keywords": [
     "wrapped",
     "recap",
-    "usage"
-  ]
+    "year-in-review",
+    "usage",
+    "statistics",
+    "tokens",
+    "agents",
+    "share-card",
+    "video",
+    "local",
+    "offline"
+  ],
+  "homepage": "https://github.com/FlorentLa/claude-code-wrapped",
+  "repository": "https://github.com/FlorentLa/claude-code-wrapped"
 }

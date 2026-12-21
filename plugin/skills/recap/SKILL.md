@@ -1,6 +1,6 @@
 ---
 name: recap
-description: Draw the user's Claude Code Wrapped, their year with Claude Code as a page of slides, the role they played (such as The Orchestrator) and a card they can post, computed on their machine. Use when the user asks for their year with Claude Code, their Claude Code Wrapped, a recap of their usage, their title or their card.
+description: Draw the user's Claude Code Wrapped, their year in review with Claude Code as a page of slides (sessions, prompts, hours, tokens, tool calls, agents, commits), the role they played (such as The Orchestrator), a card they can post and a 40-second phone video, computed on their machine. Use when the user asks for their year with Claude Code, their Claude Code Wrapped, a year in review, a recap or statistics of their Claude Code usage, how much they used Claude Code this year, their title, their card or their video.
 ---
 
 # Claude Code Wrapped
